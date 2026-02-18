@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Portfólio | Ciara Delson Nwwelane</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- CSS externo -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<header>
+  <div class="logo">Ciara.dev</div>
+
+  <nav>
+    <button onclick="showSection('inicio')">
+      <i class="fa fa-house"></i>
+      <span>Início</span>
+    </button>
+
+    <button onclick="showSection('sobre')">
+      <i class="fa fa-user"></i>
+      <span>Sobre</span>
+    </button>
+
+    <button onclick="showSection('projetos')">
+      <i class="fa fa-code"></i>
+      <span>Projetos</span>
+    </button>
+
+    <button onclick="showSection('idiomas')">
+      <i class="fa fa-language"></i>
+      <span>Idiomas</span>
+    </button>
+
+    <button onclick="showSection('localizacao')">
+      <i class="fa fa-location-dot"></i>
+      <span>Localização</span>
+    </button>
+
+    <button onclick="showSection('contactos')">
+      <i class="fa fa-envelope"></i>
+      <span>Contactos</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= INÍCIO ================= -->
+
+<section id="inicio" class="sec hero">
+  <div class="hero-box">
+    <h1>Ciara Delson Nwwelane</h1>
+    <p>Estudante da 11ª classe – Formação em Informática</p>
+    <p>Desenvolvedora Web (HTML, CSS e JavaScript)</p>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+
+<section id="sobre" class="sec">
+  <div class="card">
+    <h2>Sobre mim</h2>
+<p>
+      Sou a Ciara Delson Nwwelane, estudante da 11ª classe, em formação na área de
+      Informática. Tenho interesse no desenvolvimento de websites e aplicações
+      web, criando interfaces simples, funcionais e organizadas.
+    </p>
+
+    <p>
+      Possuo conhecimentos práticos em HTML, CSS e JavaScript, que utilizo para
+      desenvolver páginas web responsivas, menus interativos, formulários,
+      sistemas de navegação por abas e pequenas funcionalidades dinâmicas para
+      projetos escolares.
+    </p>
+
+    <p>
+      Já desenvolvi um site informativo sobre Justiça no Trabalho, com o objetivo
+      de apoiar estudantes e cidadãos no acesso à informação. Procuro
+      constantemente melhorar as minhas competências técnicas, organização de
+      código e apresentação visual dos projetos.
+    </p>
+
+    <p>
+      O meu principal objetivo é continuar a aprender na área de tecnologia,
+      evoluir como desenvolvedora web e, no futuro, atuar profissionalmente no
+      desenvolvimento de sistemas e plataformas digitais.
+    </p>
+
+    <h3>Habilidades</h3>
+
+    <ul class="skills">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Microsoft Word</li>
+      <li>Microsoft Excel</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PROJETOS ================= -->
+
+<section id="projetos" class="sec">
+  <div class="card">
+    <h2>Projetos</h2>
+
+    <div class="project">
+      <h4>Site de Justiça no Trabalho</h4>
+      <p>
+        Plataforma informativa sobre direitos dos trabalhadores,
+        justiça laboral e apoio ao cidadão.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IDIOMAS ================= -->
+
+<section id="idiomas" class="sec">
+  <div class="card">
+    <h2>Idiomas</h2>
+
+    <div class="bar">
+      <span>Português – 86%</span>
+      <div><b style="width:86%"></b></div>
+    </div>
+
+    <div class="bar">
+      <span>Inglês – 15%</span>
+      <div><b style="width:15%"></b></div>
+    </div>
+
+    <div class="bar">
+      <span>Changana – 88%</span>
+      <div><b style="width:88%"></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+
+<section id="localizacao" class="sec">
+  <div class="card">
+    <h2>Localização</h2>
+
+    <p>
+      Xinavane – Distrito da Manhiça – Província de Maputo
+    </p>
+
+    <button class="btn" onclick="abrirMapa()">Ver mapa</button>
+
+    <div id="mapaBox" class="mapaBox">
+      <iframe
+        src="https://www.google.com/maps?q=Xinavane,Manhiça,Moçambique&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTOS ================= -->
+
+<section id="contactos" class="sec">
+  <div class="card">
+    <h2>Contactos</h2>
+
+    <p><i class="fa fa-phone"></i> 853316109 / 873108069</p>
+    <p><i class="fa fa-envelope"></i> nwelaneciara@gmail.com</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+function showSection(id){
+
+  const secoes = document.querySelectorAll("main > section");
+  const botoes = document.querySelectorAll("nav button");
+
+  // esconder todas as secções
+  secoes.forEach(sec=>{
+    sec.style.display = "none";
+    sec.classList.remove("fade");
+  });
+
+  // remover ativo dos botões
+  botoes.forEach(btn=>{
+    btn.classList.remove("ativo");
+  });
+
+  // mostrar apenas a secção escolhida
+  const alvo = document.getElementById(id);
+
+  if(alvo){
+    alvo.style.display = "block";
+
+    setTimeout(()=>{
+      alvo.classList.add("fade");
+    },10);
+  }
+
+  // marcar botão ativo
+  botoes.forEach(btn=>{
+    if(btn.getAttribute("onclick").includes(id)){
+      btn.classList.add("ativo");
+    }
+  });
+}
+
+// mostrar apenas o início quando abrir o site
+window.onload = function(){
+  showSection("inicio");
+}
+
+// abrir / fechar mapa
+function abrirMapa(){
+  document.getElementById("mapaBox").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
